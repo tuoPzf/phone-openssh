@@ -11,10 +11,11 @@ PM_OSH_LOCK=/data/adb/phone_openssh.lock
 # socketless and replaced. Default 2 (~60s).
 PM_OSH_START_GRACE=2
 
-# Ticks a master may hold the listening socket without answering a banner
-# before it is replaced. Default 20 (~10 minutes); raise this if the link is
-# known to be very flaky.
-PM_OSH_OWNER_BAD_LIMIT=20
+# Consecutive no-banner ticks before the silent owner is replaced.
+# 3.1.0: default 3 (~24 s at the 5 s unhealthy cadence), hard ceiling 4
+# (clamped and logged); the link is not "very flaky" enough to tolerate a
+# ~10 minute silent listener.
+PM_OSH_OWNER_BAD_LIMIT=3
 
 # Truncate supervisor and sshd logs when they grow past this many bytes.
 PM_OSH_MAX_LOG_BYTES=1048576

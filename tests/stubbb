@@ -1,0 +1,15 @@
+#!/bin/sh
+# 测试用"假 busybox"：只实现 service.sh 用到的 applet。
+# sleep 只记录时长后立即返回（用于断言节拍），flock/timeout 走真实现。
+app=${1:-}; shift 2>/dev/null
+case "$app" in
+  --list) echo "flock nc timeout sh sleep wc"; exit 0 ;;
+  sh) exec /usr/bin/env dash "$@" ;;
+  sleep) printf '%s\n' "${1:-0}" >> "${STUB_SLEEPS:?}"; exit 0 ;;
+  flock) exec flock "$@" ;;
+  timeout) _n=$1; shift; exec "$@" ;;
+  nc)
+      if [ "${STUB_NC_OK:-0}" = 1 ]; then printf 'SSH-2.0-OpenSSH_9.9\n'; fi
+      exit 0 ;;
+  *) echo "stubbb: unsupported applet $app" >&2; exit 127 ;;
+esac

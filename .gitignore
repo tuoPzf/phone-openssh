@@ -1,2 +1,3 @@
 phone_openssh.conf
 *.log
+tests/logs/

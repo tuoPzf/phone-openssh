@@ -1,0 +1,31 @@
+# 参考模板（不是本模块安装目标）：真实文件在 OpenSSH 树 $ROOT/sshd_config，
+# 由 install.sh 之外的管理者维护；本模块只读它、从不修改。
+# 该树只监听 tailnet 地址（不监听 loopback）——service.sh 的 banner 分类依据此事实。
+Port 2222
+AddressFamily inet
+ListenAddress <TAILNET_ADDR>
+HostKey /data/adb/openssh/ssh_host_ed25519_key
+PidFile /data/adb/openssh/sshd.pid
+AuthorizedKeysFile /data/ssh/root/.ssh/authorized_keys
+SshdSessionPath /data/adb/openssh/bin/sshd-session
+SshdAuthPath /data/adb/openssh/bin/sshd-auth
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+AuthenticationMethods publickey
+AllowUsers root
+AllowAgentForwarding no
+AllowTcpForwarding no
+X11Forwarding no
+PermitTunnel no
+UseDNS no
+LoginGraceTime 30
+MaxAuthTries 3
+MaxStartups 3:30:10
+ClientAliveInterval 60
+ClientAliveCountMax 3
+PrintMotd no
+PrintLastLog no
+Subsystem sftp internal-sftp

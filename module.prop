@@ -1,0 +1,6 @@
+id=phone_openssh
+name=Phone OpenSSH
+version=3.1.0
+versionCode=3
+author=opencode
+description=Single-master sshd supervisor for the existing OpenSSH tree on this phone. 3.1.0: a proven silent owner (LISTEN held, no banner) is replaced after OWNER_BAD_LIMIT consecutive misses (default 3, ceiling 4) with a 5 s unhealthy cadence, throttled and backed off under a sustained fault; a path-only failure is not proven and never replaces the master; established sshd-session children are never signalled. No config/tree changes.
