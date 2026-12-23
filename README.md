@@ -16,7 +16,7 @@
 - **回滚**：`rollback.sh --module /data/adb/modules/phone_openssh`（先停当前 supervisor）；恢复最近一次
   `.backup-<stamp>/` 或 `--from` 指定备份，按 `CONF.bak`/`CONF.absent` 恢复/移除 conf，兼容旧 `service.sh.bak-*`；
   不回滚代理包、不重启手机。
-- 本仓库为**私有仓库**，需授权访问。
+- 本仓库为**公开仓库**。
 
 ## 为什么需要
 
