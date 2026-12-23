@@ -3,6 +3,21 @@
 单实例 sshd supervisor，用于手机上**已有的** OpenSSH 树：保证"有且只有一个 master、它必须持有监听、坏掉能自愈"，
 并且**绝不动已建立的会话、绝不动 sshd 配置**。
 
+## 与 proxy-manager 的关系（安装 / 兼容 / 回滚）
+
+- 仓库：https://github.com/tuoPzf/phone-openssh ；配套代理池项目：**proxy-manager**
+  （https://github.com/tuoPzf/proxy-manager）。
+- **关系**：本模块是手机上 sshd 单 master 监督的独立 Magisk 目录模块；与 proxy-manager 的 Android
+  代理包相互独立，只负责 SSH 可用性，不改代理数据面，不改 `/data/adb/phone_openssh.conf`。
+- **安装**：`install.sh --from <解包后的 phone_openssh 目录>`（目录模块，事务化；不重启手机/代理；
+  备份在模块目录 `.backup-<stamp>/`，`PKG-MANIFEST.sha256` 先行校验）。
+- **兼容**：3.1.0 与 proxy-manager 1.2.1 Android 端配套验收；仅当代理发布因 SSH 无响应不可达时，
+  本模块的 proven 判定与 owner 替换才会介入。
+- **回滚**：`rollback.sh --module /data/adb/modules/phone_openssh`（先停当前 supervisor）；恢复最近一次
+  `.backup-<stamp>/` 或 `--from` 指定备份，按 `CONF.bak`/`CONF.absent` 恢复/移除 conf，兼容旧 `service.sh.bak-*`；
+  不回滚代理包、不重启手机。
+- 本仓库为**私有仓库**，需授权访问。
+
 ## 为什么需要
 
 旧版只问"端口有没有人应答"。事故形态是：一个健康 master 占着端口，另外几个 master 因为绑定的 tailnet 地址消失
